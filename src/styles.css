@@ -1,0 +1,549 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #11121a;
+  color: #faf9ff;
+  font:
+    clamp(14px, 1.15vw, 19px) "Segoe UI",
+    sans-serif;
+  --p: #dfafff;
+  --b: 1px solid #414254;
+  color-scheme: dark;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  border: var(--b);
+  background: #191a26;
+  border-radius: 9px;
+  padding: 0.54em 0.85em;
+  min-width: 0;
+}
+button {
+  cursor: pointer;
+  white-space: nowrap;
+}
+button:hover {
+  background: #423455;
+  border-color: var(--p);
+}
+button:focus-visible,
+input:focus,
+textarea:focus {
+  outline: 2px solid var(--p);
+}
+.primary {
+  background: linear-gradient(#e4baff, #bf86fb);
+  color: #170b28;
+  border: 0;
+  font-weight: 650;
+}
+.primary:hover {
+  filter: brightness(1.15);
+}
+aside {
+  width: 15%;
+  position: fixed;
+  inset: 0 auto 0 0;
+  padding: 0.6vw;
+  border-right: var(--b);
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(120deg, #191a25, #11121a);
+}
+aside button {
+  text-align: left;
+  border: none;
+  background: none;
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  padding: 0.82em;
+  margin: 0.12em 0;
+}
+svg {
+  width: 1.3em;
+  height: 1.3em;
+  flex: none;
+  vertical-align: middle;
+}
+.active {
+  background: #493861;
+}
+.brand {
+  font-size: 1.6em;
+  font-weight: 750;
+  padding: 0.4em 0.5em 1.4em;
+  display: flex;
+  gap: 0.55em;
+  align-items: center;
+}
+.brand svg,
+.link,
+.tool svg {
+  color: var(--p);
+}
+main {
+  margin-left: 15%;
+  padding: 0 1.7vw 2em;
+}
+header,
+.row,
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+}
+header {
+  height: 4em;
+  border-bottom: var(--b);
+}
+h2,
+h1,
+h3 {
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+h2 {
+  font-size: 1.37em;
+}
+h1 {
+  font-size: 2.5em;
+  margin: 0.43em 0.15em;
+}
+#search {
+  margin-left: auto;
+  width: 27%;
+}
+.avatar {
+  border-radius: 50%;
+  width: 2.4em;
+  height: 2.4em;
+  background: url(/art.png) 98.55% 1.25%/3688% auto;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(110deg, #1b1126, #361539);
+  padding: 1.85em;
+  border: 1px solid #965fb0;
+  border-radius: 14px;
+}
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 32%;
+  background: url(/art.png) 97% 21.5%/177% 454%;
+  mask-image: linear-gradient(90deg, transparent, #000 26%);
+  z-index: -1;
+}
+.hero h2 {
+  font-size: 2.12em;
+}
+.hero p {
+  color: #d4c9e6;
+  margin: 0.65em 0 1.15em;
+}
+.hero button {
+  padding: 0.66em 1.5em;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1.56fr 1fr;
+  gap: 1.2em;
+  margin-top: 1.2em;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1em;
+  min-width: 0;
+}
+section,
+dialog {
+  background: linear-gradient(125deg, #1c1d29, #181923);
+  border: var(--b);
+  border-radius: 15px;
+  padding: 1em 1.2em;
+  min-width: 0;
+}
+section:last-child {
+  flex: 1;
+}
+.head {
+  justify-content: space-between;
+  margin-bottom: 0.7em;
+}
+.link {
+  background: none;
+  border: 0;
+  padding: 0.3em;
+}
+.row {
+  border-top: 1px solid #343543;
+  padding: 0.64em 0;
+  min-height: 4em;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+small {
+  display: block;
+  font-size: 0.8em;
+  color: #c4c4d6;
+  margin-top: 0.25em;
+}
+.mark {
+  font-size: 2em;
+  width: 1.35em;
+  text-align: center;
+}
+.status,
+.branch {
+  font-size: 0.82em;
+  width: 17%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.status:before {
+  content: "● ";
+  color: #62f6cc;
+}
+.row button {
+  font-size: 0.88em;
+}
+.tools {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8em;
+}
+.tool {
+  padding: 1em 0.2em;
+}
+.tool svg {
+  display: block;
+  margin: 0 auto 0.45em;
+  font-size: 1.6em;
+}
+input[type="checkbox"] {
+  accent-color: #63edcb;
+  width: 1.25em;
+  height: 1.25em;
+  cursor: pointer;
+}
+del {
+  color: #aaaabe;
+}
+.clock {
+  font-size: 3.2em;
+  font-weight: 700;
+}
+.round {
+  border-radius: 50%;
+  border: 3px solid var(--p);
+  color: var(--p);
+  font-size: 1.6em;
+  width: 3em;
+  height: 3em;
+  padding: 0;
+}
+dialog {
+  width: min(550px, 95vw);
+  color: white;
+}
+dialog::backdrop {
+  background: #050511bb;
+}
+form {
+  display: grid;
+  gap: 0.85em;
+}
+textarea {
+  min-height: 10em;
+  resize: vertical;
+  font:
+    0.95em Consolas,
+    monospace;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+a {
+  color: var(--p);
+}
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  aside {
+    width: 180px;
+  }
+  main {
+    margin-left: 180px;
+  }
+  .hero:before {
+    left: 40%;
+  }
+}
+@media (max-width: 760px) {
+  aside {
+    position: static;
+    width: 100%;
+    flex-direction: row;
+    overflow: auto;
+  }
+  .brand,
+  .branch,
+  .status,
+  .avatar {
+    display: none;
+  }
+  main {
+    margin: 0 2%;
+  }
+  .row {
+    flex-wrap: wrap;
+  }
+  .hero:before {
+    opacity: 0.45;
+  }
+  #search {
+    width: 45%;
+  }
+  h1 {
+    font-size: 2em;
+  }
+}
+.stack:nth-child(2) .row {
+  min-height: 3.2em;
+  padding: 0.4em 0;
+}
+main {
+  padding-bottom: 1em;
+}
+.row {
+  flex-wrap: wrap;
+}
+#log,
+#answer {
+  max-height: 45vh;
+  overflow: auto;
+}
+section + section {
+  margin-top: 1em;
+}
+.stack section {
+  margin-top: 0;
+}
+#prompt {
+  width: 100%;
+}
+aside button:last-child {
+  margin-top: auto;
+}
+.content {
+  margin-top: 1.5em;
+}
+.folder {
+  color: #70e2f6;
+  width: 2em;
+  height: 2em;
+}
+.project:nth-child(odd) .folder {
+  color: #9beb8a;
+}
+.branch svg {
+  margin-right: 0.35em;
+}
+button svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+.empty {
+  color: #bebdd1;
+  line-height: 1.6;
+}
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  max-width: 80vw;
+  z-index: 10;
+  box-shadow: 0 8px 40px #0009;
+}
+.hero h2,
+.hero p {
+  max-width: 62%;
+  overflow-wrap: anywhere;
+}
+.row .grow {
+  min-width: 6em;
+}
+.row button {
+  padding: 0.55em 0.65em;
+}
+h3 {
+  margin: 1em 0;
+  text-transform: capitalize;
+}
+pre {
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+dialog {
+  overflow: auto;
+}
+input[type="file"] {
+  max-width: 100%;
+}
+form {
+  grid-template-columns: minmax(0, 1fr);
+}
+.head {
+  flex-wrap: wrap;
+}
+aside {
+  overflow: auto;
+}
+h1 {
+  overflow-wrap: anywhere;
+}
+button.link {
+  color: #dfafff;
+}
+.content .project .branch,
+.content .project .status {
+  width: 12%;
+}
+button.primary svg {
+  fill: currentColor;
+}
+button.round svg {
+  width: 1.6em;
+  height: 1.6em;
+}
+.project button.primary {
+  padding-inline: 0.8em;
+}
+.project small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.project .grow {
+  overflow: hidden;
+}
+.avatar {
+  background-position: 98.55% 1.25%;
+}
+@media (max-width: 760px) {
+  .tools {
+    grid-template-columns: 1fr 1fr;
+  }
+  aside button:last-child {
+    margin: auto;
+  }
+  .hero h2,
+  .hero p {
+    max-width: 100%;
+  }
+  .hero {
+    padding: 1.2em;
+  }
+  section {
+    padding: 0.9em;
+  }
+  .project .grow {
+    flex-basis: 45%;
+  }
+}
+.auth {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at top, #362048, transparent 68%);
+  padding: 1em;
+}
+.welcome {
+  width: min(94vw, 610px);
+}
+.welcome .hero {
+  margin-bottom: 1em;
+}
+.welcome .hero h1 {
+  font-size: 1.9em;
+  max-width: 65%;
+  margin: 0;
+}
+.welcome .hero p {
+  margin-bottom: 0;
+}
+.welcome section {
+  padding: 1.8em;
+}
+.welcome form {
+  margin: 1.4em 0;
+}
+.welcome input {
+  display: block;
+  width: 100%;
+  margin-top: 0.45em;
+}
+.welcome .link {
+  padding: 0;
+}
+.filters {
+  display: flex;
+  gap: 0.5em;
+  flex-wrap: wrap;
+  margin-bottom: 1em;
+}
+.filters input {
+  flex: 1;
+  min-width: 9em;
+}
+.initial {
+  border-radius: 50%;
+  background: #45315c;
+  color: #efcaff;
+}
+progress {
+  width: 100%;
+  accent-color: #bf8df5;
+  height: 0.6em;
+  margin: 0.6em 0;
+}
+summary {
+  cursor: pointer;
+  color: #d3b0f0;
+  font-size: 0.85em;
+  margin-top: 0.6em;
+}
+details pre {
+  background: #10111a;
+  padding: 1em;
+  border-radius: 10px;
+  max-height: 24em;
+  overflow: auto;
+}
+.auth [role="alert"] {
+  color: #ffbfc4;
+}
+.row button[aria-pressed] {
+  font-size: 1.25em;
+  padding: 0.2em;
+}
