@@ -1,0 +1,11 @@
+node_modules/
+dist/
+data/
+tools/
+legacy/
+node.exe
+*.log
+.env*
+coverage/
+*.sqlite*
+dev-dist/
