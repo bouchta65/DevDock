@@ -1,0 +1,16 @@
+**
+!package.json
+!package-lock.json
+!scripts/
+!scripts/**
+!tsconfig.json
+!server/
+!server/**
+!src/
+!src/**
+!public/
+!public/**
+!shared/
+!shared/**
+!tests/
+!tests/**

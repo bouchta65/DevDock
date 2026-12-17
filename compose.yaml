@@ -1,0 +1,49 @@
+services:
+  database:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: devdock
+      POSTGRES_DB: devdock
+      POSTGRES_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD}
+      APP_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/init-db.sh:/docker-entrypoint-initdb.d/001-role.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devdock -d devdock"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      BIND_HOST: 0.0.0.0
+      PUBLIC_ORIGIN: https://${DOMAIN:?Set DOMAIN}
+      DATABASE_URL: postgresql://devdock_app:${DB_PASSWORD}@database:5432/devdock
+      TRUSTED_PROXY: "172.29.47.10"
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+    networks:
+      default:
+        ipv4_address: 172.29.47.10
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.29.47.0/24
+volumes:
+  certificates:
+  pgdata:
+
